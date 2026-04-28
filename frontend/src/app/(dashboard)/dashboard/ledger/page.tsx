@@ -178,8 +178,10 @@ export default function LedgerExplorerPage() {
                                     <ShieldCheck size={14} className="text-amber-500" /> Administrative Modification Note
                                   </div>
                                   <div className="text-sm font-semibold text-amber-900 bg-amber-100/50 p-3 rounded-lg border border-amber-200/50">
-                                    {parsed.reason}
-                                    {parsed.changed_by && <span className="ml-2 text-xs opacity-70">(by {String(parsed.changed_by)})</span>}
+                                    {String(parsed.reason)}
+                                    {parsed.changed_by != null ? (
+                                      <span className="ml-2 text-xs opacity-70">(by {String(parsed.changed_by)})</span>
+                                    ) : null}
                                   </div>
                                 </div>
                               );
